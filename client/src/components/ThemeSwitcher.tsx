@@ -19,7 +19,7 @@ const ThemeSwitcher = () => {
 				<Button
 					variant="tertiary"
 					size="small"
-					icon={<ThemeIcon aria-label="Tema ikon" />}
+					icon={<ThemeIcon aria-hidden />}
 					aria-label={
 						theme === ThemeType.DARK
 							? 'Endre til lyst tema'
