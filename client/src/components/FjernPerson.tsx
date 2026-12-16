@@ -73,6 +73,9 @@ export const FjernPersonModal = ({
 			width="small"
 		>
 			<Modal.Body>
+				<output className="sr-only" aria-atomic="true">
+					{fjernPersonMutation.isPending ? 'Sletter personen fra Hotkurs.' : ''}
+				</output>
 				<BodyLong spacing>{person.navn} slettes fra Hotkurs.</BodyLong>
 				<BodyLong spacing>
 					Bruk dette når personen ikke lenger jobber med hjelpemiddelformidling.

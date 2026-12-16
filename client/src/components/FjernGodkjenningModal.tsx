@@ -52,39 +52,44 @@ const FjernGodkjenningModal = ({
 	});
 
 	return (
-		<Modal
-			open={open}
-			onClose={onClose}
-			header={{
-				heading: 'Er du sikker?',
-				size: 'medium',
-				closeButton: false,
-			}}
-			width="small"
-		>
-			<Modal.Body>
-				<BodyLong>
-					Er du sikker på at du vil fjerne godkjenningen av del 2 for{' '}
-					{person.navn}?
-				</BodyLong>
-			</Modal.Body>
-			<Modal.Footer>
-				<Button
-					type="button"
-					variant="danger"
-					onClick={() => {
-						fjernDel2Mutation.mutate();
-						onClose();
-					}}
-					loading={fjernDel2Mutation.isPending}
-				>
-					Ja, jeg er sikker
-				</Button>
-				<Button type="button" variant="secondary-neutral" onClick={onClose}>
-					Avbryt
-				</Button>
-			</Modal.Footer>
-		</Modal>
+		<>
+			<output className="sr-only" aria-atomic="true">
+				{fjernDel2Mutation.isPending ? 'Fjerner godkjenningen av del 2.' : ''}
+			</output>
+			<Modal
+				open={open}
+				onClose={onClose}
+				header={{
+					heading: 'Er du sikker?',
+					size: 'medium',
+					closeButton: false,
+				}}
+				width="small"
+			>
+				<Modal.Body>
+					<BodyLong>
+						Er du sikker på at du vil fjerne godkjenningen av del 2 for{' '}
+						{person.navn}?
+					</BodyLong>
+				</Modal.Body>
+				<Modal.Footer>
+					<Button
+						type="button"
+						variant="danger"
+						onClick={() => {
+							fjernDel2Mutation.mutate();
+							onClose();
+						}}
+						loading={fjernDel2Mutation.isPending}
+					>
+						Ja, jeg er sikker
+					</Button>
+					<Button type="button" variant="secondary-neutral" onClick={onClose}>
+						Avbryt
+					</Button>
+				</Modal.Footer>
+			</Modal>
+		</>
 	);
 };
 

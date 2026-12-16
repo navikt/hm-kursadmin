@@ -153,6 +153,9 @@ const GodkjennDel2Modal = ({ person, onClose, onClearErrors }: Props) => {
 			width="medium"
 		>
 			<Modal.Body>
+				<output className="sr-only" aria-atomic="true">
+					{mutation.isPending ? 'Lagrer godkjenningen av del 2.' : ''}
+				</output>
 				<form
 					id={formId}
 					noValidate
