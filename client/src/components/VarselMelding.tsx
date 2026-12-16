@@ -1,7 +1,11 @@
 import { LocalAlert } from '@navikt/ds-react';
 import { useVarsel } from '../hooks/useVarsel';
 
-const VarselMelding = () => {
+interface Props {
+	onLukk: () => void;
+}
+
+const VarselMelding = ({ onLukk }: Props) => {
 	const { varsel, lukkVarsel } = useVarsel();
 
 	return (
@@ -20,7 +24,10 @@ const VarselMelding = () => {
 						<LocalAlert.Title>{varsel.melding}</LocalAlert.Title>
 						<LocalAlert.CloseButton
 							aria-label="Lukk melding"
-							onClick={lukkVarsel}
+							onClick={() => {
+								onLukk();
+								lukkVarsel();
+							}}
 						/>
 					</LocalAlert.Header>
 				</LocalAlert>

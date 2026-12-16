@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
 	BodyShort,
 	HStack,
@@ -20,6 +20,7 @@ import { BASE_URL, beskrivFeil } from './helpers/utils';
 import type { KursadminBruker } from './types/kursadminbruker';
 
 function App() {
+	const tabellRef = useRef<HTMLElement>(null);
 	const [sokeverdi, setSokeverdi] = useState('');
 	const [statusDel2Verdi, setStatusDel2Verdi] = useState('');
 	const [valgtkurs, setValgtkurs] = useState<Kurs>(kursliste[0]);
@@ -151,17 +152,23 @@ function App() {
 						</LocalAlert>
 					))}
 				</VStack>
-				<VarselMelding />
-				<Tabell
-					sokeverdi={sokeverdi}
-					statusDel2Verdi={statusDel2Verdi}
-					personer={personer}
-					isPending={isPendingPersoner}
-					onError={addError}
-					onClearErrors={clearAllErrors}
-					valgtkurs={valgtkurs}
-					bruker={bruker}
-				/>
+				<VarselMelding onLukk={() => tabellRef.current?.focus()} />
+				<section
+					ref={tabellRef}
+					aria-label="Kursdeltakere"
+					tabIndex={-1}
+				>
+					<Tabell
+						sokeverdi={sokeverdi}
+						statusDel2Verdi={statusDel2Verdi}
+						personer={personer}
+						isPending={isPendingPersoner}
+						onError={addError}
+						onClearErrors={clearAllErrors}
+						valgtkurs={valgtkurs}
+						bruker={bruker}
+					/>
+				</section>
 			</VStack>
 		</main>
 	);
