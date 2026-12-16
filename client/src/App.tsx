@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
 	BodyShort,
 	HStack,
@@ -11,6 +11,7 @@ import Tabell from './components/Tabell/Tabell';
 import Filtrering from './components/Filtrering/Filtrering';
 import KursChips from './components/KursChips';
 import ThemeSwitcher from './components/ThemeSwitcher';
+import VarselMelding from './components/VarselMelding';
 import RolleSwitcher from './components/RolleSwitcher/RolleSwitcher';
 import { useQuery } from '@tanstack/react-query';
 import type { Person } from './types/person';
@@ -19,6 +20,7 @@ import { BASE_URL, beskrivFeil } from './helpers/utils';
 import type { KursadminBruker } from './types/kursadminbruker';
 
 function App() {
+	const tabellRef = useRef<HTMLElement>(null);
 	const [sokeverdi, setSokeverdi] = useState('');
 	const [statusDel2Verdi, setStatusDel2Verdi] = useState('');
 	const [valgtkurs, setValgtkurs] = useState<Kurs>(kursliste[0]);
@@ -150,16 +152,23 @@ function App() {
 						</LocalAlert>
 					))}
 				</VStack>
-				<Tabell
-					sokeverdi={sokeverdi}
-					statusDel2Verdi={statusDel2Verdi}
-					personer={personer}
-					isPending={isPendingPersoner}
-					onError={addError}
-					onClearErrors={clearAllErrors}
-					valgtkurs={valgtkurs}
-					bruker={bruker}
-				/>
+				<VarselMelding onLukk={() => tabellRef.current?.focus()} />
+				<section
+					ref={tabellRef}
+					aria-label="Kursdeltakere"
+					tabIndex={-1}
+				>
+					<Tabell
+						sokeverdi={sokeverdi}
+						statusDel2Verdi={statusDel2Verdi}
+						personer={personer}
+						isPending={isPendingPersoner}
+						onError={addError}
+						onClearErrors={clearAllErrors}
+						valgtkurs={valgtkurs}
+						bruker={bruker}
+					/>
+				</section>
 			</VStack>
 		</main>
 	);

@@ -43,7 +43,7 @@ const PersonHandlinger = ({
 				<ActionMenu.Trigger>
 					<Button
 						variant="tertiary-neutral"
-						icon={<MenuElipsisVerticalIcon title="Handlinger for person" />}
+						icon={<MenuElipsisVerticalIcon aria-hidden />}
 						size="small"
 						aria-label={`Handlinger for ${person.navn}`}
 					/>

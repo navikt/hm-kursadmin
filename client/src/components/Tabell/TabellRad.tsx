@@ -33,39 +33,43 @@ const TabellRad = ({
 				key={id}
 				content={
 					<VStack gap="3" align="start">
-						<HStack gap="2" align="center">
-							<Label>E-post:</Label>
-							<Epost epost={epost} />
-						</HStack>
-						<HStack gap="2" align="center">
-							<Label>Arbeidssted:</Label>
-							<BodyShort>{arbeidssted}</BodyShort>
-						</HStack>
-						<HStack gap="2" align="center">
-							<Label>
-								{erElektriskRullestol ? 'Dato for del 1:' : 'Dato gjennomført:'}
-							</Label>
-							<BodyShort>{formaterNorskDato(del1Dato)}</BodyShort>
-						</HStack>
-						{erElektriskRullestol && (
-							<>
+						<VStack as="dl" gap="3" align="start" style={{ margin: 0 }}>
+							<HStack gap="2" align="center">
+								<Label as="dt">E-post:</Label>
+								<dd style={{ margin: 0 }}>
+									<Epost epost={epost} />
+								</dd>
+							</HStack>
+							<HStack gap="2" align="center">
+								<Label as="dt">Arbeidssted:</Label>
+								<BodyShort as="dd" style={{ margin: 0 }}>
+									{arbeidssted}
+								</BodyShort>
+							</HStack>
+							<HStack gap="2" align="center">
+								<Label as="dt">
+									{erElektriskRullestol ? 'Dato for del 1:' : 'Dato gjennomført:'}
+								</Label>
+								<BodyShort as="dd" style={{ margin: 0 }}>
+									{formaterNorskDato(del1Dato)}
+								</BodyShort>
+							</HStack>
+							{erElektriskRullestol && (
 								<HStack gap="2" align="center">
-									<Label>Dato for del 2:</Label>
-									<BodyShort>
+									<Label as="dt">Dato for del 2:</Label>
+									<BodyShort as="dd" style={{ margin: 0 }}>
 										{del2Dato ? formaterNorskDato(del2Dato) : '-'}
 									</BodyShort>
 								</HStack>
-								{erElektriskRullestol && kanRedigere(bruker) && (
-									<>
-										<GodkjennEllerFjernGodkjenning
-											person={person}
-											del2Dato={del2Dato}
-											onError={onError}
-											onClearErrors={onClearErrors}
-										/>
-									</>
-								)}
-							</>
+							)}
+						</VStack>
+						{erElektriskRullestol && kanRedigere(bruker) && (
+							<GodkjennEllerFjernGodkjenning
+								person={person}
+								del2Dato={del2Dato}
+								onError={onError}
+								onClearErrors={onClearErrors}
+							/>
 						)}
 						{kanRedigere(bruker) && (
 							<FjernPerson
