@@ -11,6 +11,7 @@ import Tabell from './components/Tabell/Tabell';
 import Filtrering from './components/Filtrering/Filtrering';
 import KursChips from './components/KursChips';
 import ThemeSwitcher from './components/ThemeSwitcher';
+import VarselMelding from './components/VarselMelding';
 import RolleSwitcher from './components/RolleSwitcher/RolleSwitcher';
 import { useQuery } from '@tanstack/react-query';
 import type { Person } from './types/person';
@@ -150,6 +151,7 @@ function App() {
 						</LocalAlert>
 					))}
 				</VStack>
+				<VarselMelding />
 				<Tabell
 					sokeverdi={sokeverdi}
 					statusDel2Verdi={statusDel2Verdi}
